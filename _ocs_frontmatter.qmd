@@ -1,3 +1,9 @@
+---
+params:
+  wordcount: |
+    {{< time-estimate >}}
+---
+
 <!--
 The disclaimer block, license block, and funding info generally will not need updated
 
@@ -5,7 +11,9 @@ Please update the access information (e.g., github link and data access)
 as well as any system or server requirements to work with the data
 -->
 
-::: {.panel-tabset .frontmatter-tabs}
+<!-- this is how we add a tabset section that is not yellow -->
+
+::: {.panel-tabset .white .frontmatter-tabs}
 
 #### Disclaimer
 
@@ -25,7 +33,7 @@ The purpose of the [Open Case Studies](https://opencasestudies.github.io){target
 License information
 ::::
 ::::{.inner_block}
-This work is licensed under the Creative Commons Attribution-NonCommercial 4.0 [(CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.en){target="_blank"}  United States License unless otherwise noted.
+This work is licensed under the Creative Commons Attribution-NonCommercial 4.0 [(CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.en){target="_blank"} United States License unless otherwise noted.
 ::::
 :::
 
@@ -40,11 +48,11 @@ This work is funded through the National Institutes of Health, specifically the 
 ::::
 :::
 
-#### Citation
+#### Cite
 
 {{< include _cite.qmd >}}
 
-#### GitHub Repository 
+#### GitHub  
 
 <!--
 UPDATE: ACCESS Information (github source and data)
@@ -58,7 +66,7 @@ See the following example from a previous case study (prior to Motivation sectio
 GitHub repository
 ::::
 ::::{.inner_block}
-The source files for this case study are available in the [opencasestudies/ocs-bio-temporal GitHub repository](https://github.com/opencasestudies/ocs-bio-temporal){target="_blank"}.
+To access the GitHub repository for this case study see here: {LINK}
 ::::
 :::
 
@@ -73,18 +81,38 @@ If the data isn't in the main github repository, be sure to describe and link to
 Keywords
 ::::
 ::::{.inner_block}
-* Dengue virus infection
-* Single-cell RNA-seq
-* Experimental infection cohort
-* Peripheral blood mononuclear cells (PBMCs)
-* Time-course analysis
-* CoGAPS
-* Non-negative matrix factorization
-* Latent expression patterns
-* K selection
-* Reproducible biomedical data science
+* **Keyword 1**: Brief description
+* **Keyword 2**: Short definition
+* **Keyword 3**: Quick note 
+* ...
+* **Keyword n**: Small background
 
 <!-- Note that keywords should be the types of words that you'd use for a conference abstract or grant submission; focus on the emerging tech or best practice that is being covered as well as the specific part of the task/analysis/visualization that is being shown. Just a quick way to overview what skills/topics are part of the case study -->
+
+::::
+:::
+
+#### Reviewers
+
+:::{.reviewer_box}
+::::{.reviewer_box_header}
+Case study reviewers
+::::
+::::{.inner_block}
+
+* [Reviewer 1] provided their expert review throughout the development of this case study for the __ topic.
+* [Reviewer 2] provided their expert review in the planning, analysis, and narrative phases of development of this case study for the __ topic.
+* Ethicist [Jodyn Platt] provided their expert review of the ethical considerations of the case study.
+* [Reviewer q] provided their expert review on the educational strategies used throughout this case study.
+
+<!--
+Author information
+-->
+
+[Reviewer 1]: some_url.html
+[Reviewer 2]: some_other_url.html
+[Jodyn Platt]: https://sph.umich.edu/faculty-profiles/platt-jodyn.html 
+[Reviewer q]: final_url.html
 
 ::::
 :::
@@ -98,26 +126,116 @@ Include bioOCSdata package information once ready/applicable
 
 :::{.prereq_box}
 ::::{.prereq_box_header}
-How to use this case study
+Prerequisites
 ::::
 ::::{.inner_block}
-This case study has one main route: the **Core learner path**. This is the route most learners should use. It lets you focus on how to read, check, and interpret a CoGAPS analysis without waiting for every large file to be rebuilt. You will work with saved evidence files: summaries of the model-choice step, outputs from one selected CoGAPS run, and small tables that connect the model results back to the biology. You can complete the core learning goals without downloading the raw single-cell files, rerunning the large model-comparison sweep, or refitting CoGAPS yourself.
-
-Before you begin, it helps to have:
-
-- **Docker installed and running.** Install Docker Desktop for your operating system using the official Docker instructions for [Mac](https://docs.docker.com/desktop/setup/install/mac-install/){target="_blank"}, [Windows](https://docs.docker.com/desktop/setup/install/windows-install/){target="_blank"}, or [Linux](https://docs.docker.com/desktop/setup/install/linux/){target="_blank"}. Docker opens the same R and Python environment used to build the case study, so you do not need to install all of the analysis packages by hand.
-- **A way to download the GitHub repository.** The setup section uses `git clone`, but you can also download the repository another way if you do not normally use Git. The goal is simply to put the case-study pages, scripts, figures, and included data in one project folder.
-- **A web browser and a Terminal or command prompt.** You will keep the case study open in one browser tab, open RStudio Server from Docker in another tab, and run a few setup commands in your Terminal.
-- **Storage and compute that match the route you choose.** Most learners only need the Core learner path, which is designed for a laptop or desktop running Docker. The cloned GitHub repository is small, with about `29 MB` of included case-study data; the Docker image is the main download and is about `4 GB`. The core path reads included evidence files and runs lightweight R or Python summaries. Full reproduction is optional and needs more room: the external materials omitted from GitHub are about `316 MB`, and a complete working area can grow to several GB as source files, `.h5ad` objects, model outputs, logs, and regenerated figures accumulate. Rerunning the selected CoGAPS model can take tens of minutes to about an hour. The full rank sweep belongs on a high-performance computing cluster; in the recorded workflow, it ran as a SLURM array with `300` tasks, up to `15` running at once, and `4` CPUs, `32 GB` memory, and `36` hours requested per task.
-- **Some comfort reading either R or Python.** You do not need to use both languages, and you do not need to be fluent in either one. It is enough to follow short code chunks and recognize common table operations. In R, it helps to recognize objects created with `<-`, function calls, data frames, pipes, and common `dplyr` and `tidyr` verbs such as `select()`, `filter()`, `mutate()`, `group_by()`, `summarize()`, and `pivot_wider()`. In Python, it helps to recognize variables, `Path`, `pandas` tables, column selection with `.loc`, previews with `.head()`, and common operations such as `.assign()`, `.groupby().agg()`, `.merge()`, and `.pivot()`.
-- **Basic table and file-path literacy.** You should be able to read rows and columns in a table, recognize CSV and JSON files, follow project-relative paths, and notice when a table has changed from long to wide format.
-- **A little biology context to build from.** You do not need prior dengue, single-cell RNA-seq, or CoGAPS expertise. The case study will introduce the key ideas as they appear. It helps to start with three simple ideas: gene-expression data measure genes across cells, PBMCs are mixed blood immune cells, and model patterns need biological evidence before they can be interpreted.
-
-The case study remains reproducible, but full reproduction is separate from the Core learner path. Use the Full Reproduction Guide when you want to audit or regenerate the larger source-data, preprocessing, selected-model, directionality, or sweep files.
+Add a list of prerequisites here.
 ::::
 :::
 
+## How to Use This Case Study 
 
+::: {style="border: 4px solid black; padding: 1em;"}
+
+The purpose of this collection of case studies is to provide experiential guides that demonstrate the process and decision-making involved in working with real data (or use of a data science best practice). 
+
+**Estimated Reading Time: ** {{< time-estimate >}} minutes (Allow additional time to follow along and perform the activities.)
+
+<details><summary>**How is this calculated?**</summary>
+
+The total reading time is based on an average adult reading speed of 200 words per minute. The word count is determined using a [quarto word count extension](https://github.com/andrewheiss/quarto-wordcount).
+
+</details>
+
+This case study is modular, which means that you can work through the full case study, or choose sections that focus on the desired skills that you would like to learn and practice. The [learning objective map](add link to objective map here!) can be used to determine which sections of the case study correspond with each learning objective. 
+
+The [continued learning section](add link to continued learning section) at the end of the case study will provide suggestions to practice the skills learned in the case study and to continue learning. 
+
+All images:
+
+* have screen-readable alt text which can also be viewed by hovering over an image for several seconds.
+* can be enlarged by clicking on the image.
+ 
+
+<!--
+Fill in links to objective map and continued learning section above and to decision map within the decision point box below, and then delete this paragraph. 
+-->
+
+<details><summary>Click here to learn more about the format of this case study:</summary>
+
+:::: {.panel-tabset}
+
+## Instructions
+
+Instructions will appear in yellow tabs throughout the case study.
+::::
+
+::::{.definition_box}
+:::::{.definition_box_header}
+Definition
+:::::
+:::::{.inner_block}
+Definition boxes will define key terms for the case study. Other terms that may be unfamiliar will be included in the glossary. These terms will appear in the case study highlighted with purple text, and can be clicked on to see the definition, such as {{< glossary "Term 1" >}}.
+:::::
+::::
+
+::::{.think_question}
+:::::{.think_question_header}
+Question opportunity
+:::::
+:::::{.inner_block}
+Question opportunities will give you the chance to test your comprehension.
+
+<details><summary>Answer</summary>
+Some questions will have answers that can be clicked-to-expand to evaluate your own responses.
+</details>
+:::::
+::::
+
+::::{.reproducibility}
+Reproducibility boxes will highlight specific reproducibility guidelines or best practices as they come up within the case study.
+::::
+
+::::{.decision-point}
+
+Decision point boxes can be expanded to describe considerations around a decision that must be made in a specific step of the case study. The full set of decision points will be summarized in the [decision point map](link to decision point map).
+
+::::
+
+::::{.troubleshooting}
+
+Troubleshooting boxes can be expanded to describe a common problem that may occur at a specific step of the case study, as well as ways to troubleshoot the problem.
+
+::::
+
+::::{.ai-considerations .no-disclaimer}
+
+AI use consideration boxes will make suggestions for specific tasks or particular cautions. Margin notes provide more details. Please carefully review these notes if using AI for your own work.
+
+<u>Context:</u>
+
+Context for the specific AI use will be provided here.
+
+<u>Suggested Prompt:</u>
+
+```{ .default .code-overflow-wrap }
+Suggested prompts to be copied and pasted will be provided here. 
+```
+
+<u>Validation:</u>
+Additional guidance to check or validate the AI response will be provided here. 
+
+::::
+
+</details>
+
+While these case studies follow similar formats and include the same sections and components, they each have some unique elements. 
+
+<!--
+Describe what is unique about this case study, or remove this paragraph!*
+-->
+
+:::
 
 <!--
 UPDATE: SYSTEM, SERVER, or MOCK COMPUTING Information:
@@ -127,3 +245,4 @@ or submit a mock computing job within the learnr environment in order to receive
 In essence this section is useful to provide information to learners on how to work with the data and follow along with this case study.
 This section may not be needed for all case studies and can be removed if not
 -->
+
