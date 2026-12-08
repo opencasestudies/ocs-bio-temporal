@@ -6,7 +6,7 @@ See image here for example: https://www.opencasestudies.org/ocs-bio-version-cont
 -->
 
 :::{.outline }
-```{r, fig.alt="Version control can help you keep track of changes over time, simplifying collaboration and letting you easily return to a previous version.", echo = FALSE, fig.align = "center"}
+```{r, fig.alt="Opening roadmap showing how the case study turns PBMC data into CoGAPS evidence. The top panel anchors the analysis in infection day, broad PBMC identity, and the late acute D10 to D14 or D15 window. Four question panels preview the evidence used later to choose a model resolution, find programs that change over time, separate identity from activity, and evaluate a response claim.", echo = FALSE, fig.align = "center"}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1dVlbb-CMqwnDu76bsForw-inZUpXmmNRyHz3s-yZSJ0/edit?slide=id.p#slide=id.p")
 ```
 :::
