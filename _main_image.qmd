@@ -11,6 +11,19 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1dVlbb-CMqwnDu76b
 ```
 :::
 
+:::{.definition_box}
+::::{.definition_box_header}
+Key terms
+::::
+::::{.inner_block}
+- **PBMCs:** Peripheral blood mononuclear cells, a mixed immune-cell sample from blood. In this case study, PBMCs provide both infection-day timing and immune-cell identity context.
+- **CoGAPS pattern:** A gene-expression pattern learned from the single-cell data. Each pattern has genes that help define it and cell scores that show where the pattern is strongest.
+- **Model resolution (`K`):** The number of patterns CoGAPS is asked to learn. Choosing `K` shapes how much detail the model can separate before any pattern is named biologically.
+- **Temporal program:** A pattern whose cell scores change across infection days, such as rising, peaking, or fading after infection.
+- **Identity-like vs. activity-like signal:** An identity-like signal mostly follows broad PBMC cell types, while an activity-like signal changes with infection timing within or across those cell types.
+::::
+:::
+
 <!--
 please keep the following \ for a line break between the image and disclaimers
 -->
