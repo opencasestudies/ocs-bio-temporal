@@ -1,8 +1,15 @@
-#### {.outline }
 
-![](data/processed/figures/figure_00_opening_question_roadmap.png){fig-alt="Opening roadmap showing how the case study turns PBMC data into CoGAPS evidence. The top panel anchors the analysis in infection day, broad PBMC identity, and the late acute D10 to D14 or D15 window. Four question panels preview the evidence used later to choose a model resolution, find programs that change over time, separate identity from activity, and evaluate a response claim." width=1100 .lightbox}
+<!--
+Replace the image with the appropriate case study slide image with a publicly viewable slide deck.
+See slidedeck here for example: https://docs.google.com/presentation/d/1TEi1D35oiiC21mYR0cKjWuOOpuxm3fTGyCXSqFmjL3I/edit?slide=id.g3f9c5fef626_0_3&pli=1#slide=id.g3f9c5fef626_0_3
+See image here for example: https://www.opencasestudies.org/ocs-bio-version-control/
+-->
 
-####
+:::{.outline }
+```{r, fig.alt="Opening roadmap showing how the case study turns PBMC data into CoGAPS evidence. The top panel anchors the analysis in infection day, broad PBMC identity, and the late acute D10 to D14 or D15 window. Four question panels preview the evidence used later to choose a model resolution, find programs that change over time, separate identity from activity, and evaluate a response claim.", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1dVlbb-CMqwnDu76bsForw-inZUpXmmNRyHz3s-yZSJ0/edit?slide=id.p#slide=id.p")
+```
+:::
 
 :::{.definition_box}
 ::::{.definition_box_header}
@@ -16,3 +23,8 @@ Key terms
 - **Identity-like vs. activity-like signal:** An identity-like signal mostly follows broad PBMC cell types, while an activity-like signal changes with infection timing within or across those cell types.
 ::::
 :::
+
+<!--
+please keep the following \ for a line break between the image and disclaimers
+-->
+\
