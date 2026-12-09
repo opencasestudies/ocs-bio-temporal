@@ -14,7 +14,7 @@ website:
     logo: "assets/Bio-OCS_Logo.png"
     foreground: "#1B365D"
   google-analytics:
-    tracking-id: "G-V77B5L45WB"
+    tracking-id: "G-5R5B1JFCGE"
   page-footer:
     left: |
       This book was built with <a href="https://quarto.org/" style="color: #0000FF;">Quarto</a> using
@@ -33,8 +33,15 @@ glossary:
   show: true
 
 brand: _brand.yml
+validate-yaml: false
+citeproc: false
 format:
   html:
+    filters:
+      - at: pre-quarto
+        path: _extensions/pandoc-ext/multibib/multibib.lua
+      - at: pre-quarto
+        path: _extensions/andrewheiss/wordcount/wordcount.lua
     code-copy: true
     code-block-bg: true
     grid:
@@ -45,6 +52,11 @@ format:
     toc: true
     toc-location: left
     license: "CC BY-NC 4.0"
+    include-in-header:
+      text: |
+        <script src="assets/ai-disclaimer-sync.js"></script>
+    include-after-body: assets/img-hovertext.html
 
 filters:
-  - auto-add-ai-disclaimer.lua
+  - assets/auto-add-ai-disclaimer.lua
+  - assets/expandable-boxes.lua

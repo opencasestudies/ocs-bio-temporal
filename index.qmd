@@ -1,27 +1,62 @@
 ---
-title: "**Biomedical Open Case Studies: Discovering Temporal Immune Programs with CoGAPS in Single-Cell Dengue Infection Data**"
-bibliography: resources/references.bib
+title: "**Biomedical Open Case Studies: {Fill In Title}**"
+lightbox: true
+bibliography: 
+  main: resources/references.bib
+  motivational: resources/motivational_refs.bib
 include-sections:
-  stat-los: true
+  stat-los: false
+  lo-map: true
   data-import: true
-  data-exploration: true
+  data-exploration: false
   data-wrangling: true
   data-viz: true
   data-analysis: true
-execute:
-  warning: false
+  main-q-table: true
 ---
+
+<!--
+  Update above to exclude optional or new sections by changing from true to false.
+  Update the various qmd documents below with each component of a Bio-OCS case study.
+  Besides filling in the title in the header of this document, no other changes should be necessary within this file.
+  Use the `include-sections` within the header to toggle section inclusion/exclusion as needed.
+  For documentation on quarto syntax possibilities, use https://quarto.org/docs/authoring/markdown-basics.html.
+  Examples in the documentation range from including images and videos to including margin notes, annotating code, and linking within a document.
+-->
+
+<!-- 
+The following css code enables the tabset sections to have light yellow by default and white if we use .white when we initiate it. The disclaimer tabset section in the frontmatter shows how to change the background to white. Note that this needs to be done here in the index qmd files, not the css file, as quarto overrides it otherwise. So please do not remove the css code below. 
+-->
+
+```{css, echo = FALSE}
+.panel-tabset .tab-content{
+  background-color: lightyellow;
+```
+
+```{css, echo = FALSE}
+.panel-tabset.white .tab-content{
+  background-color: white;
+```
 
 {{< include _main_image.qmd >}}
 
 {{< include _ocs_frontmatter.qmd >}}
 
+\
 
 {{< include _motivation.qmd >}}
+
+{{< include _motivational_refs.qmd >}}
 
 {{< include _main_question.qmd >}}
 
 {{< include _los.qmd >}}
+
+::: {.content-hidden unless-meta="include-sections.lo-map"}
+
+{{< include _lo_map.qmd >}}
+
+:::
 
 {{< include _context.qmd >}}
 
@@ -65,9 +100,13 @@ execute:
 
 {{< include _summary.qmd >}}
 
-{{< include _suggested_hw.qmd >}}
+::: {.content-hidden unless-meta="include-sections.main-q-table"}
 
-{{< include _full_reproduction.qmd >}}
+{{< include _main_qs_answers_table.qmd >}}
+
+:::
+
+{{< include _suggested_hw.qmd >}}
 
 {{< include _additional_info.qmd >}}
 
@@ -79,11 +118,8 @@ execute:
 ***
 
 ```{r}
-if (requireNamespace("sessioninfo", quietly = TRUE)) {
-  sessioninfo::session_info()
-} else {
-  sessionInfo()
-}
+options(width = 120)
+sessioninfo::session_info()
 ```
 
 {{< include _acknowledgements.qmd >}}
